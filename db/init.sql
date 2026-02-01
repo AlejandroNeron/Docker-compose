@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS messages (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  content VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+);
+
+INSERT INTO messages (content)
+SELECT 'Hello from MySQL (init.sql)'
+WHERE NOT EXISTS (SELECT 1 FROM messages);
